@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BringAm Social Media Market Intelligence Dashboard">
+  <title>BringAm | Social Media Market Intelligence</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://kit.fontawesome.com/your-fontawesome-kit.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+
+  <section class="login-screen" id="loginScreen">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="brand-mark">B</div>
+        <div><strong>BringAm</strong><span>SOCIAL MEDIA INTELLIGENCE</span></div>
+      </div>
+      <p class="eyebrow">SECURE WORKSPACE</p>
+      <h1>Welcome back</h1>
+      <p class="login-intro">Sign in to access the BringAm marketing dashboard.</p>
+      <form id="loginForm">
+        <label>Email address
+          <input type="email" id="loginEmail" placeholder="name@bringam.com" autocomplete="username" required>
+        </label>
+        <label>Password
+          <input type="password" id="loginPassword" placeholder="Enter your password" autocomplete="current-password"
+            required>
+        </label>
+        <p class="login-error hidden" id="loginError">Incorrect email or password. Please try again.</p>
+        <button class="primary-button login-submit" type="submit">Sign in</button>
+      </form>
+      <p class="login-disclaimer">Demo authentication only. Do not use real passwords or sensitive information.</p>
+    </div>
+  </section>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">B</div>
+        <div><strong>BringAm</strong><span>MARKET INTELLIGENCE</span></div>
+      </div>
+
+      <p class="nav-heading">WORKSPACE</p>
+      <nav class="navigation">
+        <a class="nav-link active" href="#dashboard" data-page="dashboard"><span>▦</span> Dashboard</a>
+        <a class="nav-link" href="#accounts" data-page="accounts"><span>◎</span> Social Accounts</a>
+        <a class="nav-link" href="#content" data-page="content"><span>▤</span> Content Performance</a>
+        <a class="nav-link" href="#audience" data-page="audience"><span>♙</span> Audience Insights</a>
+        <a class="nav-link" href="#competitors" data-page="competitors"><span>⇄</span> Competitors</a>
+        <a class="nav-link" href="#reports" data-page="reports"><span>▧</span> Reports</a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <strong>Need assistance?</strong>
+          <p>Keep your marketing data updated for better insights.</p>
+        </div>
+        <div class="profile">
+          <div class="avatar" id="avatarInitials">SM</div>
+          <div class="profile-details"><strong id="currentUserName">Marketing Team</strong><span
+              id="currentUserRole">BringAm Workspace</span></div>
+        </div>
+      </div>
+    </aside>
+    <button class="sidebar-backdrop" id="sidebarBackdrop" aria-label="Close navigation"></button>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="menu-button" id="menuButton" aria-label="Toggle navigation" aria-controls="sidebar"
+          aria-expanded="false">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="pageName">Dashboard</strong></div>
+        <div class="topbar-right">
+          <span class="status-dot"></span><span class="live-label">Demo data</span>
+          <button class="date-button" id="todayButton">Today ▾</button>
+          <button class="logout-button" id="logoutButton" aria-label="Sign out" title="Sign out">↪ <span
+              class="logout-label">Sign out</span></button>
+        </div>
+      </header>
+
+      <section class="page-content" id="dashboardPage">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">MARKETING OVERVIEW</p>
+            <h1>Social Media Dashboard</h1>
+            <p class="muted">Monitor BringAm's social media performance in one place.</p>
+          </div>
+          <button class="primary-button" id="addPostButton">＋ Add performance</button>
+        </div>
+
+        <div class="notice"><span>ⓘ</span> This is a working demo using sample data. Social media staff can enter
+          figures to update the dashboard.</div>
+
+        <div class="filter-row">
+          <label for="platformFilter">Platform</label>
+          <select id="platformFilter">
+            <option value="All">All platforms</option>
+            <option>Facebook</option>
+            <option>Instagram</option>
+            <option>TikTok</option>
+          </select>
+          <span class="muted small">Figures update when staff add or filter performance records.</span>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <div class="stat-top"><span>Total followers</span><span class="stat-icon purple">♙</span></div>
+            <h2 id="followersValue">15,500</h2>
+            <p class="positive">↑ 8.4% <span>from last month</span></p>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span>Total engagement</span><span class="stat-icon orange">♡</span></div>
+            <h2 id="engagementValue">8,250</h2>
+            <p class="positive">↑ 5.2% <span>from last month</span></p>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span>Total reach</span><span class="stat-icon blue">◉</span></div>
+            <h2 id="reachValue">45,000</h2>
+            <p class="positive">↑ 12.6% <span>from last month</span></p>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span>Total impressions</span><span class="stat-icon green">▤</span></div>
+            <h2 id="impressionsValue">72,000</h2>
+            <p class="positive">↑ 6.1% <span>from last month</span></p>
+          </article>
+        </div>
+
+        <div class="charts-grid">
+          <article class="panel chart-panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Engagement overview</h3>
+                <p class="muted">Engagement activity across the year</p>
+              </div><span class="tag">January - December</span>
+            </div>
+            <div class="chart-wrap"><canvas id="engagementChart"></canvas></div>
+          </article>
+          <article class="panel chart-panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Platform comparison</h3>
+                <p class="muted">Engagement by platform</p>
+              </div>
+            </div>
+            <div class="chart-wrap"><canvas id="platformChart"></canvas></div>
+          </article>
+        </div>
+
+        <article class="panel table-panel">
+          <div class="panel-heading">
+            <div>
+              <h3>Recent performance records</h3>
+              <p class="muted">Latest entries added by the marketing team</p>
+            </div><button class="text-button" id="viewAllButton">View all</button>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Platform</th>
+                  <th>Post name</th>
+                  <th>Entered by</th>
+                  <th>Reach</th>
+                  <th>Engagement</th>
+                  <th>Engagement rate</th>
+                </tr>
+              </thead>
+              <tbody id="recordsTable"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <section class="page-content hidden" id="recordsPage">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">DATA MANAGEMENT</p>
+            <h1 id="recordsTitle">Social Media Accounts</h1>
+            <p class="muted" id="recordsSubtitle">Review performance records entered by your team.</p>
+          </div><button class="primary-button" id="recordsAddButton">＋ Add performance</button>
+        </div>
+        <article class="panel table-panel">
+          <div class="panel-heading">
+            <h3>Performance records</h3><span class="tag" id="recordCount">0 records</span>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Platform</th>
+                  <th>Post name</th>
+                  <th>Date</th>
+                  <th>Entered by</th>
+                  <th>Reach</th>
+                  <th>Likes</th>
+                  <th>Comments</th>
+                  <th>Shares</th>
+                  <th>Rate</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="allRecordsTable"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <section class="page-content hidden" id="reportsPage">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">TEAM COMMUNICATION</p>
+            <h1>Reports to CEO</h1>
+            <p class="muted" id="reportsSubtitle">Send and review team reports.</p>
+          </div>
+        </div>
+        <article class="panel report-composer hidden" id="reportComposer">
+          <div class="panel-heading">
+            <div>
+              <h3>Write a report</h3>
+              <p class="muted">Your report will be available to the CEO in this browser.</p>
+            </div>
+          </div>
+          <form id="reportForm" class="report-form">
+            <label>Subject
+              <input type="text" name="subject" maxlength="120" placeholder="Report subject" required>
+            </label>
+            <label>Report
+              <textarea name="message" rows="7" maxlength="5000" placeholder="Write your update for the CEO"
+                required></textarea>
+            </label>
+            <p class="login-error hidden" id="reportError" role="alert">Enter a subject and report before sending.</p>
+            <div><button type="submit" class="primary-button">Send to CEO</button></div>
+          </form>
+        </article>
+        <div class="panel-heading report-list-heading">
+          <div>
+            <h2 id="reportListTitle">Submitted reports</h2>
+            <p class="muted" id="reportListSubtitle"></p>
+          </div>
+        </div>
+        <div id="reportList" class="report-list"></div>
+      </section>
+
+      <section class="page-content hidden" id="simplePage">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">MARKETING WORKSPACE</p>
+            <h1 id="simpleTitle">Workspace</h1>
+            <p class="muted" id="simpleSubtitle">A summary of your marketing activity.</p>
+          </div>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card">
+            <div class="stat-top"><span>Tracked records</span><span class="stat-icon purple">▤</span></div>
+            <h2 id="simpleRecords">0</h2>
+            <p class="muted">Saved in this browser</p>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span>Platforms used</span><span class="stat-icon blue">◎</span></div>
+            <h2 id="simplePlatforms">0</h2>
+            <p class="muted">Platforms with records</p>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span>Average engagement rate</span><span class="stat-icon green">％</span></div>
+            <h2 id="simpleRate">0%</h2>
+            <p class="muted">Based on recorded reach</p>
+          </article>
+        </div>
+        <article class="panel info-panel">
+          <h3>What this section is for</h3>
+          <p id="simpleDescription"></p>
+          <p class="muted">This starter version provides the dashboard and performance-record workflow. You can extend
+            this page into a full management module as your project develops.</p><button class="primary-button"
+            id="simpleAddButton">＋ Add performance record</button>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="performanceModal">
+    <div class="modal">
+      <div class="modal-heading">
+        <div>
+          <p class="eyebrow">NEW ENTRY</p>
+          <h2 id="performanceModalTitle">Add social media performance</h2>
+        </div><button class="close-button" id="closeModal" aria-label="Close">×</button>
+      </div>
+      <form id="performanceForm">
+        <div class="form-grid">
+          <label>Platform<select name="platform" required>
+              <option value="">Choose platform</option>
+              <option>Facebook</option>
+              <option>Instagram</option>
+              <option>TikTok</option>
+
+            </select></label>
+          <label>Date published<input type="date" name="date" required></label>
+          <label class="full-width">Post name<input type="text" name="title"
+              placeholder="e.g. BringAm product awareness" required></label>
+          <label class="full-width">Entered by<input type="text" name="enteredBy" maxlength="100" autocomplete="name"
+              placeholder="Enter the staff member's name" required></label>
+          <label>Reach<input type="number" name="reach" min="0" value="0" required></label>
+          <label>Likes<input type="number" name="likes" min="0" value="0" required></label>
+          <label>Comments<input type="number" name="comments" min="0" value="0" required></label>
+          <label>Shares<input type="number" name="shares" min="0" value="0" required></label>
+          <label>Views / impressions<input type="number" name="views" min="0" value="0" required></label>
+          <p class="form-hint full-width">Engagement is calculated automatically: likes + comments + shares. Rate =
+            engagement ÷ reach × 100.</p>
+        </div>
+        <div class="modal-actions"><button type="button" class="secondary-button"
+            id="cancelModal">Cancel</button><button type="submit" class="primary-button" id="saveRecordButton">Save
+            record</button></div>
+      </form>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="js/app.js"></script>
+</body>
+
+</html>
